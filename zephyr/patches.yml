@@ -1,0 +1,122 @@
+# Copyright (c) 2026 Mecha Systems
+# SPDX-License-Identifier: BSD-3-Clause
+
+# Applied with "west patch apply" after "west update".
+# After editing a patch file, update its sha256sum here.
+# Run "west patch clean" before removing the last patch of a module, as it only
+# cleans the modules that are listed here.
+patches:
+  - path: zephyr/0001-soc-nxp-mcxc-add-MCXC243-SoC-support.patch
+    sha256sum: bdf797c13c0202d438fd2a1cffbabed892ca2d8f5ad5acd30942a5f7448b7946
+    module: zephyr
+    author: Shubham Patel
+    email: shubham0x13@gmail.com
+    date: 2026-10-19
+    upstreamable: true
+    merge-pr: https://github.com/zephyrproject-rtos/zephyr/pull/121888
+    merge-status: true
+    merge-commit: 0b07590b00ea4e0bd7a5bc5045e82c39a8f1823e
+    merge-date: 2026-10-29
+    comments: |
+      Backport of upstream PR 121888 (MCXC243 SoC support, merged in Zephyr main
+      as 0b07590b00ea) to the ZMK Zephyr 4.1 fork. There the dtsi is in
+      dts/arm/nxp/ and includes nxp/nxp_mcxc_common.dtsi, the Kconfig selects
+      SOC_SERIES_MCXC instead of SOC_FAMILY_MCXC, the flash node needs no
+      ranges, and there is no crc node to delete.
+      Drop when the Zephyr of ZMK contains 0b07590b00ea. Zephyr 4.5.0 does not,
+      so that needs a later release. The hal_nxp patch goes at the same time.
+
+  - path: zephyr/0002-drivers-adc-ads1x1x-support-several-channels.patch
+    sha256sum: f454991c1c852d4f7f14433f85e383501ab7cfe56756ae1449e3729e3a98e67d
+    module: zephyr
+    author: Shubham Patel
+    email: shubham0x13@gmail.com
+    date: 2026-10-22
+    upstreamable: true
+    merge-pr: https://github.com/zephyrproject-rtos/zephyr/pull/122444
+    merge-status: true
+    merge-commit: b89be4b9995face4839d02d358e80bf8fafb8156
+    merge-date: 2026-11-11
+    comments: |
+      Backport of upstream PR 122444 (ADS1x1x: support several channels, merged
+      in Zephyr main as b89be4b9995f; the test commit of the PR is not carried)
+      to the ZMK Zephyr 4.1 fork. Needed to read the X and Y axes of the
+      pointing stick on AIN0 and AIN1. Keeps two differences of the 4.1 fork:
+      the input multiplexer block is not wrapped in an #ifdef of
+      ADC_ADS1X1X_CONFIGURABLE_INPUTS, and chips without a multiplexer still
+      check for the differential 0 and 1 pair.
+      Drop when the Zephyr of ZMK contains b89be4b9995f. Zephyr 4.5.0 does not,
+      so that needs a later release.
+
+  - path: zephyr/0003-usb-device-add-a-bcdDevice-option.patch
+    sha256sum: 86f001465c441b95d611c6031ac9977cd7a12df469ec4e73d2a5f543191cc840
+    module: zephyr
+    author: Shubham Patel
+    email: shubhamp@ext.mechasystems.com
+    date: 2026-10-30
+    upstreamable: false
+    comments: |
+      Lets the keyboard report its firmware version (MM.m.p in BCD) as the USB
+      device release number, set with CONFIG_USB_DEVICE_BCD_DEVICE in
+      config/mecha_comet_keyboard.conf. The legacy USB stack is deprecated in
+      Zephyr main, so this is not sent upstream.
+      Drop when ZMK moves to the new USB device stack, and call
+      usbd_device_set_bcd_device() instead.
+
+  - path: zephyr/0004-drivers-gpio-gpio_mcux-only-enable-interrupts-on-wired-ports.patch
+    sha256sum: d2451630d79ee133825c95509fa7d17a0a1a4aff8976b00c01f081045f3bffcc
+    module: zephyr
+    author: Shubham Patel
+    email: shubham0x13@gmail.com
+    date: 2026-11-17
+    upstreamable: true
+    merge-pr: https://github.com/zephyrproject-rtos/zephyr/pull/126067
+    merge-status: true
+    merge-commit: 2bf9e378553f72a89c83efa8d810cb81940658e2
+    merge-date: 2026-11-19
+    comments: |
+      Backport of the first commit of upstream PR 126067, merged in Zephyr main
+      as 2bf9e378553f, to the ZMK Zephyr 4.1 fork. A port is marked interrupt
+      capable only if it has its own interrupt line or sits in an enabled
+      nxp,gpio-cluster node. Without it, the cluster of the next patch would
+      also mark port B interrupt capable, although its pin interrupts never
+      fire.
+      Drop when the Zephyr of ZMK contains 2bf9e378553f. Zephyr 4.5.0 does not,
+      so that needs a later release.
+
+  - path: zephyr/0005-dts-nxp-mcx-mcxc-enable-port-D-pin-interrupts.patch
+    sha256sum: e697e751b9e7355fbec115c1df38fb9dc1d4a82d102a8b1c58462e369079383f
+    module: zephyr
+    author: Shubham Patel
+    email: shubham0x13@gmail.com
+    date: 2026-11-18
+    upstreamable: true
+    merge-pr: https://github.com/zephyrproject-rtos/zephyr/pull/126067
+    merge-status: true
+    merge-commit: 704b61ab809f68c87d7a03fc3f0b2ca57f88de71
+    merge-date: 2026-11-19
+    comments: |
+      Backport of the second commit of upstream PR 126067, merged in Zephyr main
+      as 704b61ab809f, to the ZMK Zephyr 4.1 fork, where the dtsi is
+      dts/arm/nxp/nxp_mcxc_common.dtsi. Ports C and D share IRQ 31; it puts
+      gpioc and gpiod in an nxp,gpio-cluster node that owns it, so pin
+      interrupts work on port D. The next keyboard revision moves the two matrix
+      columns from port B to port D, so the matrix can use interrupts instead of
+      polling.
+      Drop when the Zephyr of ZMK contains 704b61ab809f. Zephyr 4.5.0 does not,
+      so that needs a later release.
+
+  - path: hal_nxp/0001-mcux-mcxc243-add-CMake-glue-and-the-MCXC243VFT-pinctrl-header.patch
+    sha256sum: f8a4c75a0f905e28289c97772bd33f7b91357314f33db314614e0e24682393f8
+    module: hal_nxp
+    author: Shubham Patel
+    email: shubhamp@ext.mechasystems.com
+    date: 2026-10-19
+    upstreamable: false
+    comments: |
+      MCXC243 CMake glue (copied from MCXC242) and the MCXC243VFT pinctrl header
+      for the hal_nxp revision pinned by the ZMK Zephyr fork, which has the
+      device headers but only stub CMake files.
+      Drop when the Zephyr of ZMK pins a hal_nxp with MCXC243 support, as Zephyr
+      main does (mcux-sdk-ng layout). That comes with the SoC patch, and the
+      hal_nxp pin in west.yml follows it.

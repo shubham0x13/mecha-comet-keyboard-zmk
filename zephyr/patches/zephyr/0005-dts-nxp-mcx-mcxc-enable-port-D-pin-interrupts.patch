@@ -1,0 +1,65 @@
+From 71d8b4c2720cd9c933cace9deb5821a6836d16f6 Mon Sep 17 00:00:00 2001
+From: Shubham Patel <shubham0x13@gmail.com>
+Date: Wed, 18 Nov 2026 00:00:00 +0530
+Subject: [PATCH] dts: nxp: mcx: mcxc: enable port D pin interrupts
+
+Backport of zephyrproject-rtos/zephyr#126067 (commit 704b61ab809f) to the
+ZMK Zephyr 4.1 fork.
+
+Signed-off-by: Shubham Patel <shubham0x13@gmail.com>
+---
+ dts/arm/nxp/nxp_mcxc_common.dtsi | 39 ++++++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 15 deletions(-)
+
+diff --git a/dts/arm/nxp/nxp_mcxc_common.dtsi b/dts/arm/nxp/nxp_mcxc_common.dtsi
+index ed5ddf8d..8f584a20 100644
+--- a/dts/arm/nxp/nxp_mcxc_common.dtsi
++++ b/dts/arm/nxp/nxp_mcxc_common.dtsi
+@@ -155,23 +155,32 @@
+ 			nxp,kinetis-port = <&portb>;
+ 		};
+ 
+-		gpioc: gpio@400ff080 {
+-			compatible = "nxp,kinetis-gpio";
+-			status = "disabled";
+-			reg = <0x400ff080 0x40>;
++		/* Ports C and D share one interrupt line. */
++		gpios_cd: gpio@400ff080 {
++			compatible = "nxp,gpio-cluster";
++			reg = <0x400ff080 0x80>;
++			ranges;
+ 			interrupts = <31 2>;
+-			gpio-controller;
+-			#gpio-cells = <2>;
+-			nxp,kinetis-port = <&portc>;
+-		};
++			#address-cells = <1>;
++			#size-cells = <1>;
+ 
+-		gpiod: gpio@400ff0c0 {
+-			compatible = "nxp,kinetis-gpio";
+-			status = "disabled";
+-			reg = <0x400ff0c0 0x40>;
+-			gpio-controller;
+-			#gpio-cells = <2>;
+-			nxp,kinetis-port = <&portd>;
++			gpioc: gpio@400ff080 {
++				compatible = "nxp,kinetis-gpio";
++				status = "disabled";
++				reg = <0x400ff080 0x40>;
++				gpio-controller;
++				#gpio-cells = <2>;
++				nxp,kinetis-port = <&portc>;
++			};
++
++			gpiod: gpio@400ff0c0 {
++				compatible = "nxp,kinetis-gpio";
++				status = "disabled";
++				reg = <0x400ff0c0 0x40>;
++				gpio-controller;
++				#gpio-cells = <2>;
++				nxp,kinetis-port = <&portd>;
++			};
+ 		};
+ 
+ 		gpioe: gpio@400ff100 {
