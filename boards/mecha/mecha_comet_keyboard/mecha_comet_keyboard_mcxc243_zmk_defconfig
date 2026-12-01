@@ -18,6 +18,14 @@ CONFIG_SETTINGS=y
 CONFIG_SETTINGS_NVS=y
 CONFIG_SETTINGS_NVS_SECTOR_COUNT=16
 
+# Ten WS2812 LEDs on PTD3, always powered. The brightness is limited because
+# the 5 V input diodes drop about 0.7 V at full white (about 150 mA).
+CONFIG_ZMK_RGB_UNDERGLOW=y
+CONFIG_ZMK_RGB_UNDERGLOW_EXT_POWER=n
+CONFIG_ZMK_RGB_UNDERGLOW_BRT_MAX=50
+# ZMK turns SPI on for underglow. The LEDs here are driven from a GPIO pin.
+CONFIG_SPI=n
+
 # USB identity. The product name is CONFIG_ZMK_KEYBOARD_NAME.
 # TODO: placeholder VID/PID (pid.codes test PID), replace before shipping.
 CONFIG_USB_DEVICE_MANUFACTURER="Mecha Systems"

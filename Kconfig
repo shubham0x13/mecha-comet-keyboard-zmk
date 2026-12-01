@@ -1,6 +1,8 @@
 # Copyright (c) 2026 Mecha Systems
 # SPDX-License-Identifier: BSD-3-Clause
 
+rsource "drivers/Kconfig"
+
 config MECHA_KEYBOARD_LAYER_LEDS
     bool "Show two layers on the layer LEDs"
     default y

@@ -8,5 +8,6 @@ outputs:
 url: https://mecha.so
 features:
   - keys
+  - underglow
   - pointer
   - studio

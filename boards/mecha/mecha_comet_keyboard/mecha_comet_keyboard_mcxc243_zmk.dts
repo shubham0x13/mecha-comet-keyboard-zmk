@@ -12,6 +12,7 @@
 #include "mecha_comet_keyboard-leds.dtsi"
 #include "mecha_comet_keyboard-layouts.dtsi"
 #include "mecha_comet_keyboard-matrix.dtsi"
+#include "mecha_comet_keyboard-rgb.dtsi"
 
 / {
     model = "Mecha Comet Keyboard Extension";
