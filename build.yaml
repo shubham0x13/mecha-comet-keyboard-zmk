@@ -28,6 +28,10 @@ include:
     artifact-name: mecha_comet_keyboard_qwerty_no_pivot_pip
     check-only: true
   - board: mecha_comet_keyboard//zmk
+    snippet: pivot-pip-ref
+    artifact-name: mecha_comet_keyboard_qwerty_pivot_pip_ref
+    check-only: true
+  - board: mecha_comet_keyboard//zmk
     conf: debug.conf
     artifact-name: mecha_comet_keyboard_qwerty_debug
     check-only: true

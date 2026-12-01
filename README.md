@@ -51,6 +51,8 @@ west build -p -s zmk/app -b mecha_comet_keyboard//zmk -S studio-rpc-usb-uart -- 
 - Press Fn + Ctrl (`&studio_unlock`) before making changes in ZMK Studio. Without ZMK Studio, leave
   out `-S studio-rpc-usb-uart` and `-DCONFIG_ZMK_STUDIO=y`.
 - For a keyboard without the Pivot Pip board, add `-S no-pivot-pip` before the `--`.
+- With a 1.65 V divider on ADS1115 AIN3, add `-S pivot-pip-ref` before the `--` for finer Pivot Pip
+  steps.
 - For another layout, add
   `-DKEYMAP_FILE="$PWD/mecha-comet-keyboard-zmk/config/mecha_comet_keyboard_azerty.keymap"`, or
   `mecha_comet_keyboard_qwertz.keymap`.
